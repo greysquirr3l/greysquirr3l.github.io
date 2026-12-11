@@ -82,10 +82,12 @@ total-<code dir="auto">update</code> semantics, and the lint expectations enforc
 CI.</p>
 </li>
 <li>
-<p><strong>mdbook → GitHub Pages deploy</strong> —
-<a href="https://github.com/greysquirr3l/cornichon/blob/main/.github/workflows/book.yml"><code dir="auto">.github/workflows/book.yml</code></a>
-builds the book with <code dir="auto">mdbook build</code> and publishes to Pages on
-every push to <code dir="auto">main</code>.</p>
+<p><strong>Docs site → GitHub Pages deploy</strong> —
+<a href="https://github.com/greysquirr3l/cornichon/blob/main/site/scripts/deploy-docs.sh"><code dir="auto">site/scripts/deploy-docs.sh</code></a>
+builds the site and publishes it to the user-pages repository under
+<code dir="auto">/cornichon/</code>, and
+<a href="https://github.com/greysquirr3l/cornichon/blob/main/.github/workflows/site.yml"><code dir="auto">.github/workflows/site.yml</code></a>
+builds it on every PR and checks the output.</p>
 </li>
 </ol>
 <hr>
@@ -93,7 +95,7 @@ every push to <code dir="auto">main</code>.</p>
 <ol start="4">
 <li>
 <p><strong>Widget cookbook</strong> —
-<a href="https://github.com/greysquirr3l/cornichon/blob/main/book/src/contributing/cookbook.md"><code dir="auto">book/src/contributing/cookbook.md</code></a>
+<a href="https://github.com/greysquirr3l/cornichon/blob/main/site/src/content/docs/contributing/cookbook.md"><code dir="auto">site/src/content/docs/contributing/cookbook.md</code></a>
 walks through authoring a new menu end-to-end: defining the
 domain item, wiring the state machine, implementing
 <code dir="auto">Widget for &amp;Menu</code>, and adding render tests.</p>
@@ -106,7 +108,7 @@ under <code dir="auto">cargo doc --no-deps --document-private-items</code>.</p>
 </li>
 <li>
 <p><strong>Why no <code dir="auto">StatefulWidget?</code></strong> —
-<a href="https://github.com/greysquirr3l/cornichon/blob/main/book/src/contributing/stateful.md"><code dir="auto">book/src/contributing/stateful.md</code></a>
+<a href="https://github.com/greysquirr3l/cornichon/blob/main/site/src/content/docs/contributing/stateful.md"><code dir="auto">site/src/content/docs/contributing/stateful.md</code></a>
 documents the deliberate divergence from
 <code dir="auto">ratatui::StatefulWidget</code>: cornichon’s menus own their state and
 render via <code dir="auto">frame.render_widget_ref(&amp;menu, area)</code>, not the
